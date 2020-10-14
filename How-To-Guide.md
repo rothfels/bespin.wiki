@@ -1,0 +1,200 @@
+This page should help you get started implementing features in the `bespin` starter code. It is divided into two sections:
+
+- server: how-to's for code running on the server (e.g. adding routes/endpoints, database models, migrations).
+- browser: how-to's for code running in the browser (e.g. React, GraphQL fetches)'
+
+For troubleshooting, see: Troubleshooting.
+
+# server
+
+## Adding an HTTP route/endpoint
+
+In `server.ts`, add code like this:
+
+```ts
+server.express.get('/', (req, res) => {
+  // your GET handler
+})
+server.express.post('/', (req, res) => {
+  // your POST handler
+})
+```
+
+## Reading data data in an HTTP request, sending data in a response
+
+In `server.ts`, use the `req` and `res` argument on your route handler:
+
+```ts
+server.express.get('/users/:userId', (req, res) => {
+  const userId = req.params['userId']
+  res.status(200).type('json').send({ id: 1, name: 'John' })
+})
+```
+
+## Adding a GraphQL resolver
+
+Modify `schema.graphql` first to specify your resolver.
+
+Re-run codegen to validate your schema and generate resolver types:
+
+```
+npm run gen
+```
+
+ Then, add corresponding function resolvers in `api.ts`:
+
+```ts
+export const graphqlRoot: Resolvers<Context> = {
+  Query: {
+    self: (_, args, ctx) => ctx.user,
+    surveys: () => Survey.find(),
+  },
+}
+```
+
+The generated types should validate that the code you write matches the schema.
+
+## Creating a database model
+
+Your database tables contain rows, each can be represented by a TypeScript object. Using the [TypeORM](https://typeorm.io/#/) Object Relational Mapper, we can define a TypeScript class that will automatically generate a SQL table, provide query/mutation functions, etc.
+
+First, add your model to the `entities` directory:
+
+```ts
+@Entity()
+export class Person extends BaseEntity {
+  @PrimaryGeneratedColumn()
+  id: number
+
+  @Column()
+  name: string
+}
+```
+
+Then, make sure to register the entity in `sql.ts`:
+
+```ts
+export async function initORM() {
+  return await createConnection({
+    ...
+    entities: [User],
+    ...
+  })
+}
+```
+
+## Querying the database
+
+Once you have created a database model (see previous section) you can use static methods on the class to fetch database rows:
+
+```ts
+const users = await User.find()
+```
+
+For complete options, see the [TypeORM documentation](https://typeorm.io/#/find-options).
+
+## Adding a database migration
+
+TypeORM will try to automatically adjust the database schema to match your entity definitions.
+
+If you need to seed/initialize your database with information, or want to manually run SQL statements, you can define a new **migration** file in the `db/migrations` folder. The file name should match the pattern `VX.Y__Description.sql` and specify an increased major or minor version from the previous migration run. So `V1.1__` will run first, then `V1.2__`, etc.
+
+If you get the database into an invalid state, see the Troubleshooting guide.
+
+# browser
+
+## Writing a React component
+
+The simplest React component is just a function that takes a JSON argument (**properties**, or `props`) and returns JSX (HTML):
+
+```tsx
+function MyComponent(props: { title: string }) {
+  return <div>{props.title}</div>
+}
+```
+
+It's possible for your component to take no arguments at all!
+
+```tsx
+function MyComponent() {
+  return <div>hello world</div>
+}
+```
+
+## Styling a React component
+
+The easiest way to style components is to load a CSS library:
+
+```html
+<link href="https://unpkg.com/tailwindcss@^1.0/dist/tailwind.min.css" rel="stylesheet">
+```
+
+Then you can attach `className` to your React components:
+
+```tsx
+function MyComponent() {
+  return <button className="btn btn-large">click me</button>
+}
+```
+
+Use a helper function to create components with className automatically attached:
+
+```tsx
+const MyStyledButton = style('button', 'btn btn-large') // now you can use <MyStyledButton> instead of <button className="btn btn-large">
+```
+
+You can also attach inline styles:
+
+```tsx
+const MyStyledButton = style('button', 'btn btn-large', {
+  ':hover': {
+    backgroundColor: '#555',
+  },
+})
+```
+
+## Adding state to your component
+
+Your component will re-render if it's passed different `props`, but you can also change how it's rendered by storing internal state in the component:
+
+```tsx
+function MyStatefulComponent() {
+  const [count, setCount] = useState(0) // count initialized to 0
+  return <button onClick={() => setCount(count + 1)}>{count}</button>
+}
+```
+
+## Adding a GraphQL query to your component
+
+Your component can ask the server for data using a GraphQL query:
+
+```tsx
+function MyQueryComponent() {
+  const { loading, data } = useQuery<MyQuery>(myQuery)
+  if (loading) {
+    return <div>loading state</div>
+  }
+  if (data == null) {
+    return <div>no data!</div>
+  }
+  return <div>{data}</div>
+}
+```
+
+In the code above, `myQuery` is defined like this:
+
+```tsx
+const myQuery = gql`
+  query MyQuery {
+    field {
+      subField
+    }
+  }
+`
+```
+
+Once we define `myQuery`, we run codegen to generate the `MyQuery` type: 
+
+```
+npm run gen
+```
