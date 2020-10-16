@@ -1,9 +1,9 @@
-This page should help you get started implementing features in the `bespin` starter code. It is divided into two sections:
+This page should help you get started implementing features. It is divided into two sections:
 
-- server: how-to's for code running on the server (e.g. adding routes/endpoints, database models, migrations).
-- browser: how-to's for code running in the browser (e.g. React, GraphQL fetches)'
+- **server**: guide code running on the server (e.g. adding routes/endpoints, database models, migrations).
+- **browser**: guide for code running in the browser (e.g. React, GraphQL fetches)'
 
-For troubleshooting, see: Troubleshooting.
+For debugging help, see [Troubleshooting](https://github.com/rothfels/bespin/wiki/Troubleshooting).
 
 # server
 
@@ -99,7 +99,7 @@ TypeORM will try to automatically adjust the database schema to match your entit
 
 If you need to seed/initialize your database with information, or want to manually run SQL statements, you can define a new **migration** file in the `db/migrations` folder. The file name should match the pattern `VX.Y__Description.sql` and specify an increased major or minor version from the previous migration run. So `V1.1__` will run first, then `V1.2__`, etc.
 
-If you get the database into an invalid state, see the Troubleshooting guide.
+If you get the database into an invalid state, see the [Troubleshooting guide](https://github.com/rothfels/bespin/wiki/Troubleshooting).
 
 # browser
 
