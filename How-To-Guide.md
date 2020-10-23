@@ -132,7 +132,7 @@ For Mac users we suggest using this [test build of Sequel Pro](https://sequelpro
 Host: 127.0.0.1
 Username: root
 Password: password
-Database: bespin 
+Database: team_slug (or bespin if you forgot to change this!) 
 Port: 3307
 ```
 
