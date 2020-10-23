@@ -122,7 +122,7 @@ docker-compose down
 
 ## Inspecting the database
 
-For debugging purposes, it may be helpful to inspect contents of the mysql database. You can do so in two ways, either through the terminal or using a GUI tool. 
+For debugging purposes, it may be helpful to inspect contents of the mysql database. You can do so in two ways, either through a GUI tool or through the terminal. We highly recommend downloading a GUI tool as it is much easier to use. 
 
 ### GUI database tools
 
