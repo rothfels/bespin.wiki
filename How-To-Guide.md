@@ -148,10 +148,10 @@ The name of your container should take the form [team-slug]_db_1. To enter insid
 ```
 docker exec -it my_sql_container_name mysql -uroot -p
 ```
-When prompted enter the password *password*. Then enter this series of sql commands where *table_name* is the name of whatever table you wish to inspect.
+When prompted enter the password *password*. Then enter this series of sql commands where *database_name* and *table_name* are the names of whatever database and table you wish to inspect. The *database_name* is most likely your *team_slug* or bespin if you forgot to change it to your team slug.
 
 ```
-USE bespin
+USE database_name
 show tables;
 SELECT * FROM table_name
 ```
