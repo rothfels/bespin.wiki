@@ -126,7 +126,7 @@ For debugging purposes, it may be helpful to inspect contents of the mysql datab
 
 ### GUI database tools
 
-For Mac users we suggest using this [test build of Sequel Pro](https://sequelpro.com/test-builds). Another option that should work for all users is [Table Plus](https://www.tableplus.io/download). Although any GUI database tool that is compatible with mysql8 should work. To connect to the database use the following settings.
+For Mac users we suggest using this [test build of Sequel Pro](https://sequelpro.com/test-builds). Two other options that should work for all users are [Table Plus](https://www.tableplus.io/download) and [MySQL Workbench](https://dev.mysql.com/downloads/workbench/), but MySQL Workbench is probably overkill for this project. Although any GUI database tool that is compatible with mysql8 should work. To connect to the database use the following settings.
 
 ```
 Host: 127.0.0.1
