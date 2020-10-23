@@ -101,6 +101,60 @@ If you need to seed/initialize your database with information, or want to manual
 
 If you get the database into an invalid state, see the [Troubleshooting guide](https://github.com/rothfels/bespin/wiki/Troubleshooting).
 
+# mysql database and redis cache
+
+## Starting the database and cache
+
+To start the database and cache, please run the following command.
+
+```
+docker-compose up -d
+```
+This will spin up two docker containers, one for your mysql database and one for your redis cache. 
+
+## Stopping the database and cache
+
+To tear down the database and redis cache use the following command.
+
+```
+docker-compose down
+``` 
+
+## Inspecting the database
+
+For debugging purposes, it may be helpful to inspect contents of the mysql database. You can do so in two ways, either through the terminal or using a GUI tool. 
+
+### GUI database tools
+
+For Mac users we suggest using this [test build of Sequel Pro](https://sequelpro.com/test-builds). Although any GUI database tool that is compatible with mysql8 should work. To connect to the database use the following settings.
+
+```
+Host: 127.0.0.1
+Username: root
+Password: password 
+Port: 3307
+```
+
+### Using terminal
+
+If you don't want to download any additional software or have installations issues, you can always connect through terminal, although it will lack fun buttons to push. To find the name of your container, run
+
+```
+docker ps
+```
+The name of your container should take the form [team-slug]_db_1. To enter inside the docker container and run mysql through terminal, run the following command replacing *my_sql_container_name* appropriately.
+
+```
+docker exec -it my_sql_container_name mysql -uroot -p
+```
+When prompted enter the password *password*. Then enter this series of sql commands where *table_name* is the name of whatever table you wish to inspect.
+
+```
+USE bespin
+show tables;
+SELECT * FROM table_name
+```
+
 # browser
 
 ## Writing a React component
